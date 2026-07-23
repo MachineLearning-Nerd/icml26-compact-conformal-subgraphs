@@ -415,6 +415,7 @@ def run_claim6(config: dict, artifact_root: Path) -> dict:
 
     contract = {
         "claim_id": 6,
+        "verdict": summary["status"],
         "paper_statement": (
             "On the 6x6 synthetic routing experiment with 50 train and 50 "
             "held-out routes, the LP solution uses 52 edges at phi=0.75 and "

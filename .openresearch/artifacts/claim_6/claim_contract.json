@@ -1,5 +1,6 @@
 {
   "claim_id": 6,
+  "verdict": "VERIFIED",
   "paper_statement": "On the 6x6 synthetic routing experiment with 50 train and 50 held-out routes, the LP solution uses 52 edges at phi=0.75 and is significantly more compressed than forward and reverse greedy for all plotted phi <= 0.8.",
   "assumptions": [
     "undirected 6x6 grid with 60 road edges",

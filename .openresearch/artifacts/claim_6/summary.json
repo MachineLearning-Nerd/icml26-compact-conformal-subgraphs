@@ -597,8 +597,8 @@
     "reverse": 0.7639753486424354
   },
   "runtime": {
-    "wall_seconds": 151.38246262498433,
-    "cpu_seconds": 38.951031,
+    "wall_seconds": 49.94221695797751,
+    "cpu_seconds": 31.312136,
     "logical_cpus": 8,
     "platform": "macOS-26.5.2-arm64-arm-64bit",
     "python": "3.12.11"

@@ -4,5 +4,9 @@
   "largest_calibration_size": 1000000,
   "monte_carlo_trials": 20000,
   "observed_coverage": 0.90195,
-  "observed_stage1_coverage": 0.8137
+  "observed_stage1_coverage": 0.8137,
+  "runtime": {
+    "wall_seconds": 0.749900541966781,
+    "cpu_seconds": 0.40167100000000033
+  }
 }

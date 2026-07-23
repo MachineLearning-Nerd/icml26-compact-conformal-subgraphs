@@ -4,5 +4,6 @@
   "scale_instances": 4,
   "max_n": 1000,
   "max_m": 6000,
-  "wall_seconds": 46.55248675000621
+  "wall_seconds": 13.015558457991574,
+  "cpu_seconds": 8.562639999999998
 }

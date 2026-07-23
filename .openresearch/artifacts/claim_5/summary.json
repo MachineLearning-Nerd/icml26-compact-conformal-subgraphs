@@ -4,5 +4,9 @@
   "source_graphs": 25,
   "yes_no_reductions": 50,
   "largest_source_n": 60,
-  "largest_reduced_vertices": 405
+  "largest_reduced_vertices": 405,
+  "runtime": {
+    "wall_seconds": 0.043761709006503224,
+    "cpu_seconds": 0.03985899999999987
+  }
 }

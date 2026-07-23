@@ -310,15 +310,16 @@ def run_claim3_full(root: Path) -> dict:
     }
     _write_json(claim_dir / "proof_certificate.json", proof)
     _write_json(claim_dir / "raw_structural_checks.json", records)
+    runtime = {
+        "wall_seconds": time.perf_counter() - started_wall,
+        "cpu_seconds": time.process_time() - started_cpu,
+    }
     independent = {
         "status": "PASS",
         "cases": len(records),
         "max_n_or_m": max(max(row["n"], row["m"]) for row in records),
         "worst_exact_constant_ratio": worst_ratio,
-        "runtime": {
-            "wall_seconds": time.perf_counter() - started_wall,
-            "cpu_seconds": time.process_time() - started_cpu,
-        },
+        "runtime": runtime,
     }
     bad = dict(records[0])
     bad["incidences"] = bad["gamma"] * bad["m"] + 1
@@ -334,6 +335,7 @@ def run_claim3_full(root: Path) -> dict:
         "reference_theorem": "10.1137/0218003",
         "structural_cases": len(records),
         "worst_exact_constant_ratio": worst_ratio,
+        "runtime": runtime,
     }
     _write_json(claim_dir / "summary.json", summary)
     _claim_common(
@@ -846,6 +848,16 @@ def write_claim_provenance(root: Path) -> None:
         claim_dir = root / f"claim_{claim_id}"
         summary_path = claim_dir / "summary.json"
         summary = json.loads(summary_path.read_text()) if summary_path.exists() else {}
+        runtime = summary.get("runtime")
+        if runtime is None and "wall_seconds" in summary:
+            runtime = {
+                "wall_seconds": summary["wall_seconds"],
+                "cpu_seconds": summary.get("cpu_seconds"),
+            }
+        if runtime is None and (claim_dir / "independent_checker.json").exists():
+            runtime = json.loads(
+                (claim_dir / "independent_checker.json").read_text()
+            ).get("runtime")
         artifact_hashes = {
             path.name: hashlib.sha256(path.read_bytes()).hexdigest()
             for path in sorted(claim_dir.iterdir())
@@ -864,7 +876,7 @@ def write_claim_provenance(root: Path) -> None:
                 "logical_cpus": os.cpu_count(),
             },
             "deterministic_seeds": seeds[claim_id],
-            "runtime": summary.get("runtime"),
+            "runtime": runtime,
             "artifact_sha256": artifact_hashes,
         }
         _write_json(claim_dir / "provenance.json", provenance)
