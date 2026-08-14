@@ -1,0 +1,59 @@
+{
+  "schema_version": 2,
+  "paper": {
+    "openreview_id": "KqMqJpSMnQ",
+    "title": "Compact Conformal Subgraphs",
+    "arxiv": "2602.07530"
+  },
+  "repository": {
+    "owner": "MachineLearning-Nerd",
+    "original_name": "icml26-repro-KqMqJpSMnQ-compact-conformal-subgraphs",
+    "target_name": "icml26-compact-conformal-subgraphs",
+    "default_branch": "main"
+  },
+  "evidence_release_gate": "PASSED",
+  "overall_status": "MIXED_RESULTS",
+  "strict_paper_gate": "NOT_READY",
+  "tests_passed": true,
+  "substantive_claims": 6,
+  "claims_verified_scoped": 5,
+  "claims_falsified": 1,
+  "claims_blocked": 0,
+  "outcomes": {
+    "VERIFIED_SCOPED": [
+      "C1",
+      "C3",
+      "C4",
+      "C5",
+      "C6"
+    ],
+    "FALSIFIED": [
+      "C2"
+    ],
+    "BLOCKED": []
+  },
+  "claim_results": {
+    "C1": "VERIFIED_SCOPED",
+    "C2": "FALSIFIED_LITERAL_TIE_BEHAVIOR",
+    "C3": "VERIFIED_SCOPED_PARAMETRIC_COMPLEXITY",
+    "C4": "VERIFIED_SCOPED_FINITE_COVERAGE",
+    "C5": "VERIFIED_SCOPED_CONSTANT_EPSILON_REDUCTION",
+    "C6": "VERIFIED_SCOPED_SOURCE_SCALE_EXPERIMENT"
+  },
+  "legacy_regression_routes": {
+    "C1": "verified",
+    "C2": "verified",
+    "C3": "verified_finite_sequence_only",
+    "C4": "verified",
+    "C5": "verified",
+    "C6": "executed_source_scale"
+  },
+  "publication": {
+    "status": "AWAITING_JUDGE_REEVALUATION",
+    "space": "DineshAI/KqMqJpSMnQ",
+    "published_revision": "5e743ef78df75e81ddcce5785ee39e16f59a9cad",
+    "previous_live_score": "5/12",
+    "score_increase_claimed": false
+  },
+  "scope": "C1, C3, C4, and C5 have theorem-level certificates plus non-toy checks. C2 has an exact literal-algorithm counterexample while the canonical parametric family remains nested. C6 has a full-scale 200-seed route and greedy comparison, with author-code, seed, graph orientation, RNG, and tie-order substitutions recorded."
+}
