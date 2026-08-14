@@ -40,6 +40,7 @@ Every historical experiment is retained under a readable branch name. `main` is 
 | `main` | `main` | Canonical release and landing page |
 | `baseline/frozen-judged-baseline` | `orx/frozen-baseline-with-uv-environment` | Freeze the original judged baseline and locked environment |
 | `research/source-scale-claim6` | `orx/claim-6-paper-literal-50-plus-50` | Run Claim 6 at the stated 6×6/50/50 scale over 200 seeds |
+| `research/strict-three-way-split` | `orx/claim-6-strict-three-way-split` | Compare independent calibration/evaluation splitting for Claim 6 |
 | `audit/exact-lp-ties` | `orx/exact-lp-tie-breaking-theorem-audit` | Test the literal LP-to-parametric claim under optimal ties |
 | `audit/final-evidence-snapshot` | `orx/final-evidence-snapshot` | Preserve the terminal evidence package and release snapshot |
 | `audit/universal-certificates` | `orx/universal-certificates-and-scale-audits` | Add theorem-level certificates and larger checks for C1, C3, C4, and C5 |
